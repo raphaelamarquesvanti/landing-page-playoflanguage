@@ -29,9 +29,26 @@ a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 main{width:min(460px,100% - 40px);margin:0 auto;padding:56px 0 calc(40px + env(safe-area-inset-bottom))}
 
 .head{display:flex;flex-direction:column;align-items:center;text-align:center}
-.stage{width:132px;height:132px;perspective:700px;display:grid;place-items:center;position:relative}
-.stage::after{content:"";position:absolute;bottom:-6px;width:90px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+.stage{width:280px;height:210px;perspective:900px;position:relative}
+.stage::after{content:"";position:absolute;left:50%;bottom:6px;width:170px;height:22px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,46,147,.35),transparent)}
+.orbit{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-16deg) rotateZ(-10deg)}
+.ring{position:absolute;transform-style:preserve-3d;animation:ring 16s linear infinite}
+.chip{position:absolute;left:-21px;top:-14px;width:42px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#fff;
+  background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 20px -8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.3);backface-visibility:hidden}
+.chip.p{background:linear-gradient(145deg,#ff5aab,#d1126c);border-color:rgba(255,255,255,.3)}
+.chip.l{background:linear-gradient(145deg,#d4ff5c,#9ee000);color:#14180a;border-color:rgba(255,255,255,.4)}
+@keyframes ring{to{transform:rotateY(360deg)}}
+.cw{position:absolute;left:-39px;top:-39px;transform-style:preserve-3d}
 .cube{width:78px;height:78px;position:relative;transform-style:preserve-3d;animation:spin 18s cubic-bezier(.45,.05,.55,.95) infinite}
+/* mini cubos flutuantes */
+.mc{position:absolute;transform-style:preserve-3d;width:var(--s);height:var(--s)}
+.mc i{position:absolute;inset:0;border-radius:calc(var(--s)*.22);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.mc i:nth-child(1){transform:translateZ(calc(var(--s)/2))} .mc i:nth-child(2){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.mc i:nth-child(3){transform:rotateY(180deg) translateZ(calc(var(--s)/2))} .mc i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.mc i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))} .mc i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+.mc.p i{background:linear-gradient(145deg,#ff5aab,#c4005f)} .mc.l i{background:linear-gradient(145deg,#d4ff5c,#86c400)} .mc.d i{background:linear-gradient(145deg,#2f2a40,#141120)}
+.floats{position:fixed;inset:0;pointer-events:none;z-index:-1;perspective:800px}
+.fl{position:absolute;transform-style:preserve-3d;will-change:transform}
 .f{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;font-size:24px;font-weight:700;letter-spacing:-.02em;backface-visibility:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .f.a{background:linear-gradient(145deg,#ff5aab,#e0136f);color:#fff}
 .f.b{background:linear-gradient(145deg,#2a2535,#16131f);color:var(--lime)}
@@ -71,8 +88,10 @@ main{width:min(460px,100% - 40px);margin:0 auto;padding:56px 0 calc(40px + env(s
 .hero .tx small{color:rgba(255,255,255,.82)}
 .hero .go{color:#fff}
 
-.langs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
-.langs span{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--mu);border:1px solid var(--line);background:var(--card)}
+.langs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px;perspective:500px}
+.langs span{animation:flip 7s cubic-bezier(.6,0,.3,1) infinite;transform-style:preserve-3d}
+@keyframes flip{0%,72%{transform:rotateY(0)}86%,100%{transform:rotateY(360deg)}}
+.langs span{aspect-ratio:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--mu);border:1px solid var(--line);background:var(--card)}
 
 footer{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mu2)}
 footer a{color:var(--mu);font-weight:500}
@@ -84,13 +103,23 @@ footer a:hover{color:var(--fg)}
 <body>
 <div class="bg" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
+<div class="floats" aria-hidden="true">
+  <div class="fl" data-k=".35" data-r="40" style="left:-14px;top:30%"><div class="mc p" style="--s:44px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="fl" data-k=".6" data-r="-60" style="right:-10px;top:52%"><div class="mc l" style="--s:34px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="fl" data-k=".25" data-r="30" style="right:14%;top:9%"><div class="mc d" style="--s:22px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="fl" data-k=".5" data-r="-35" style="left:8%;top:88%"><div class="mc d" style="--s:30px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="fl" data-k=".8" data-r="50" style="right:4%;top:110%"><div class="mc p" style="--s:26px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</div>
 
 <main>
 <header class="head">
   <div class="stage" role="img" aria-label="Cubo 3D com os idiomas do Play of Language">
-    <div class="cube">
-      <div class="f a f1">EN</div><div class="f b f2">ES</div><div class="f a f3">FR</div>
-      <div class="f b f4">IT</div><div class="f c f5">DE</div><div class="f c f6">JA</div>
+    <div class="orbit">
+      <div class="cw"><div class="cube">
+        <div class="f a f1">EN</div><div class="f b f2">ES</div><div class="f a f3">FR</div>
+        <div class="f b f4">IT</div><div class="f c f5">DE</div><div class="f c f6">JA</div>
+      </div></div>
+      <div class="ring" id="ring"></div>
     </div>
   </div>
   <h1 class="name">Play of Language</h1>
@@ -161,21 +190,30 @@ footer a:hover{color:var(--fg)}
 <script>
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ring=document.getElementById('ring'), L=['EN','ES','FR','IT','DE','JA','KO'], C=['p','','l','','p','','l'];
+  L.forEach(function(t,i){ var d=document.createElement('div'); d.className='chip '+C[i]; d.textContent=t;
+    d.style.transform='rotateY('+(i*360/L.length)+'deg) translateZ(118px)'; ring.appendChild(d); });
+  document.querySelectorAll('.langs span').forEach(function(el,i){ el.style.animationDelay=(i*.18)+'s'; });
+  var fls=[].slice.call(document.querySelectorAll('.fl'));
   var cards=[].slice.call(document.querySelectorAll('[data-card]'));
   var hover=null, t=false;
   function f(){
-    t=false; var h=innerHeight;
-    cards.forEach(function(el){
+    t=false; var h=innerHeight, y=scrollY, now=performance.now()/1000;
+    fls.forEach(function(el){ var k=+el.dataset.k, r=+el.dataset.r;
+      el.style.transform='translate3d(0,'+(-y*k).toFixed(1)+'px,0) rotateX('+(y*.25+r).toFixed(1)+'deg) rotateY('+(y*.35+r*2).toFixed(1)+'deg)'; });
+    cards.forEach(function(el,i){
       if(el===hover) return;
       var r=el.getBoundingClientRect();
       var p=Math.min(1,Math.max(0,(h-r.top)/(h*0.28)));
       var e=1-Math.pow(1-p,3);
-      el.style.opacity=(0.15+0.85*e).toFixed(3);
-      el.style.transform='perspective(1000px) rotateX('+((1-e)*-55).toFixed(2)+'deg) translateY('+((1-e)*24).toFixed(1)+'px)';
+      el.style.opacity=(0.1+0.9*e).toFixed(3);
+      var sd=(i%2?1:-1);
+      el.style.transform='perspective(900px) translateZ('+((1-e)*-140).toFixed(1)+'px) rotateY('+((1-e)*sd*65).toFixed(2)+'deg) rotateX('+((1-e)*25).toFixed(2)+'deg) translateY('+((1-e)*30).toFixed(1)+'px)';
     });
   }
   function on(){ if(!t){ t=true; requestAnimationFrame(f); } }
   addEventListener('scroll',on,{passive:true}); addEventListener('resize',on); f();
+  fls.forEach(function(el,i){ el.firstElementChild.animate([{transform:'rotateX(0) rotateY(0)'},{transform:'rotateX(360deg) rotateY(720deg)'}],{duration:14000+i*3000,iterations:Infinity}); });
   if (matchMedia('(hover:hover)').matches) cards.forEach(function(el){
     el.addEventListener('pointermove',function(ev){
       hover=el; var r=el.getBoundingClientRect();
