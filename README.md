@@ -1,9 +1,9 @@
 # Play of Language · Landing page
 
-Página de apresentação do [Play of Language](https://www.playoflanguage.com.br/) para o link da bio do Instagram.
+Página de links (link da bio) do [Play of Language](https://www.playoflanguage.com.br/) para o link da bio do Instagram.
 
 - Um único arquivo: `index.html` (HTML, CSS e JS próprios, sem bibliotecas nem fontes externas).
-- Elementos 3D em CSS e cards que giram com a rolagem.
+- Cubo 3D em CSS e cards de link que giram ao entrar na tela.
 - Respeita "reduzir movimento" do sistema.
 
 ## Ver localmente
