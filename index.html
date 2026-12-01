@@ -48,6 +48,8 @@ main{width:min(460px,100% - 40px);margin:0 auto;padding:56px 0 calc(40px + env(s
 .mc i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))} .mc i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
 .mc.p i{background:linear-gradient(145deg,#ff5aab,#c4005f)} .mc.l i{background:linear-gradient(145deg,#d4ff5c,#86c400)} .mc.d i{background:linear-gradient(145deg,#2f2a40,#141120)}
 .floats{position:fixed;inset:0;pointer-events:none;z-index:-1;perspective:800px}
+.floats{display:none}
+@media (min-width:1100px){.floats{display:block}}
 .fl{position:absolute;transform-style:preserve-3d;will-change:transform}
 .f{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;font-size:24px;font-weight:700;letter-spacing:-.02em;backface-visibility:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .f.a{background:linear-gradient(145deg,#ff5aab,#e0136f);color:#fff}
@@ -180,12 +182,26 @@ main{width:min(460px,100% - 40px);margin:0 auto;padding:56px 0 calc(40px + env(s
 
 /* ===== laterais (telas grandes) ===== */
 .sides{display:none}
-@media (min-width:1000px){
+@media (min-width:1100px){
   .sides{display:block;position:fixed;inset:0;pointer-events:none;z-index:0}
   .sides>*{position:absolute}
+  .sides .pet{pointer-events:auto;width:120px}
 }
 .foot-cat{position:absolute;right:42%;top:-49px;width:66px}
 footer{position:relative}
+.pets{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:40px 16px 10px;border-radius:18px;background:#1d1a2b;border:1.5px solid #322d48;overflow:hidden}
+.pets::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(182,255,26,.08),transparent)}
+.pet{all:unset;position:relative;cursor:pointer;display:block;-webkit-tap-highlight-color:transparent}
+.pets .pet{justify-self:center;width:88px}
+.pet:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:14px}
+.pet svg{display:block;transition:transform .2s}
+.pet:hover svg{transform:translateY(-3px)}
+.pet.spin svg{animation:spinc .9s cubic-bezier(.3,1.35,.5,1)}
+@keyframes spinc{0%{transform:rotate(0) scale(1)}40%{transform:rotate(200deg) scale(1.12)}100%{transform:rotate(360deg) scale(1)}}
+.meow{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);padding:4px 9px;border-radius:10px;background:#fff;color:#16101a;font-size:12.5px;font-weight:800;white-space:nowrap;pointer-events:none;animation:pop 1.3s ease forwards;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.meow::after{content:"";position:absolute;left:50%;bottom:-4px;width:9px;height:9px;margin-left:-4.5px;background:#fff;transform:rotate(45deg)}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-80%) scale(.6)}15%{opacity:1;transform:translate(-50%,-100%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-125%)}}
+.track{grid-column:1/-1;margin-top:6px;border-top:1px dashed #322d48;padding-top:4px}
 
 footer{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mu2)}
 footer a{color:var(--mu);font-weight:500}
@@ -199,24 +215,18 @@ footer a:hover{color:var(--fg)}
 <div class="dots" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="floats" aria-hidden="true">
-  <div class="fl" data-k=".35" data-r="40" style="left:-14px;top:30%"><div class="mc p" style="--s:44px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-  <div class="fl" data-k=".6" data-r="-60" style="right:-10px;top:52%"><div class="mc l" style="--s:34px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="fl" data-k=".35" data-r="40" style="left:7%;top:30%"><div class="mc p" style="--s:44px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="fl" data-k=".6" data-r="-60" style="right:7%;top:52%"><div class="mc l" style="--s:34px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <div class="fl" data-k=".25" data-r="30" style="right:14%;top:9%"><div class="mc d" style="--s:22px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <div class="fl" data-k=".5" data-r="-35" style="left:8%;top:88%"><div class="mc d" style="--s:30px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-  <div class="fl" data-k=".8" data-r="50" style="right:4%;top:110%"><div class="mc p" style="--s:26px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="fl" data-k=".8" data-r="50" style="right:9%;top:110%"><div class="mc p" style="--s:26px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 </div>
 
 <div class="sides" aria-hidden="true">
   <div class="bb p" style="left:calc(50% - 470px);top:16%;--r:-6deg">Bonjour !<small>FR</small></div>
-  <div class="bb l rt" style="right:calc(50% - 450px);top:12%;--r:5deg;animation-delay:-2s">Ciao!<small>IT</small></div>
-  <div class="cat" data-cat="siames" style="left:calc(50% - 450px);top:30%;width:120px"></div>
-  <div class="bb d" style="right:calc(50% - 480px);top:34%;--r:-4deg;animation-delay:-1s">안녕하세요!<small>KO</small></div>
-  <div class="worm crawl" data-n="11" style="right:calc(50% - 520px);top:50%;--d:-60px"></div>
-  <div class="bb" style="left:calc(50% - 500px);top:56%;--r:4deg;animation-delay:-3.4s">Thank you!<small>EN</small></div>
-  <div class="cat" data-cat="rajado" style="right:calc(50% - 430px);top:64%;width:110px"></div>
-  <div class="bb l" style="left:calc(50% - 440px);top:74%;--r:-5deg;animation-delay:-.6s">Hallo!<small>DE</small></div>
-  <div class="worm gold" data-n="8" data-c="#f5c542" style="left:calc(50% - 520px);top:86%;--d:70px"></div>
-  <div class="bb p rt" style="right:calc(50% - 490px);top:84%;--r:6deg;animation-delay:-2.6s">¡Gracias!<small>ES</small></div>
+  <button class="pet side" data-cat="siames" data-pitch="1.25" tabindex="-1" style="left:calc(50% - 450px);top:34%"></button>
+  <div class="bb l rt" style="right:calc(50% - 460px);top:52%;--r:5deg;animation-delay:-2s">Ciao!<small>IT</small></div>
+  <button class="pet side" data-cat="rajado" data-pitch=".9" tabindex="-1" style="right:calc(50% - 440px);top:64%"></button>
 </div>
 <main>
 <header class="head">
@@ -229,23 +239,13 @@ footer a:hover{color:var(--fg)}
       <div class="ring" id="ring"></div>
     </div>
   </div>
-  <div class="bb" style="left:0;top:6px">Hello!<small style="order:-1">EN</small></div>
-  <div class="seal" style="right:-2px;top:2px;--r:0deg"><svg viewBox="0 0 100 100"><defs><path id="cp" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs><text font-size="10.5" font-weight="800" letter-spacing="2.2" fill="#16101a"><textPath href="#cp">100% GRÁTIS • PARA ESTUDANTES •</textPath></text></svg><b>★</b></div>
-  <div class="bb p" style="left:-4px;top:150px;--r:5deg;animation-delay:-1.5s">¡Hola!</div>
-  <div class="bb d rt" style="right:-4px;top:156px;--r:-6deg;animation-delay:-3s">こんにちは</div>
-  <span style="position:absolute;left:64px;top:96px"><svg class="spk" viewBox="0 0 24 24" fill="#b6ff1a"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z"/></svg></span>
-  <span style="position:absolute;right:58px;top:110px"><svg class="spk" viewBox="0 0 24 24" fill="#ff2e93"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z"/></svg></span>
-  <span style="position:absolute;left:40%;top:-6px"><svg class="spk" viewBox="0 0 24 24" fill="#fff"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z"/></svg></span>
   <h1 class="name">Play of Language</h1>
-  <svg class="squig" viewBox="0 0 150 12" fill="none"><path d="M2 8c10-8 18 6 28-1s18 6 28-1 18 6 28-1 18 6 28-1 18 6 28-1" stroke="#ff2e93" stroke-width="3" stroke-linecap="round"/></svg>
   <div class="sub">playoflanguage.com.br</div>
   <p class="bio">Aprenda idiomas jogando. Gratuito para estudantes, com área própria para professores.</p>
-  <div class="worm crawl" data-n="9" style="margin-top:18px;--d:120px;align-self:flex-start"></div>
   <div class="meta"><span><i></i>100% gratuito</span><span>7 idiomas</span><span>Celular e computador</span></div>
 </header>
 
-<section class="group" aria-label="Comece" style="margin-top:56px">
-  <div class="cat peek" data-cat="laranja"></div>
+<section class="group" aria-label="Comece">
   <div class="list">
     <a class="lk hero" data-card href="https://www.playoflanguage.com.br/cadastro">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
@@ -295,10 +295,15 @@ footer a:hover{color:var(--fg)}
   </div>
 </section>
 
-<div class="bands" aria-hidden="true">
-  <div class="band a"><span>Hello <em>✦</em> Hola <em>✦</em> Bonjour <em>✦</em> Ciao <em>✦</em> Hallo <em>✦</em> こんにちは <em>✦</em> 안녕하세요 <em>✦</em> Olá <em>✦</em>&nbsp;</span><span>Hello <em>✦</em> Hola <em>✦</em> Bonjour <em>✦</em> Ciao <em>✦</em> Hallo <em>✦</em> こんにちは <em>✦</em> 안녕하세요 <em>✦</em> Olá <em>✦</em>&nbsp;</span></div>
-  <div class="band b"><span>jogue <em>●</em> aprenda <em>●</em> revise <em>●</em> suba de nível <em>●</em> cuide do seu gato <em>●</em> desafie os amigos <em>●</em>&nbsp;</span><span>jogue <em>●</em> aprenda <em>●</em> revise <em>●</em> suba de nível <em>●</em> cuide do seu gato <em>●</em> desafie os amigos <em>●</em>&nbsp;</span></div>
-</div>
+<section class="group" aria-label="A turma da Housecat">
+  <div class="hint"><div class="label">A turma da Housecat</div><small>Toque nos gatinhos</small></div>
+  <div class="pets">
+    <button class="pet" data-cat="laranja" data-pitch="1" aria-label="Gatinho laranja: miar"></button>
+    <button class="pet" data-cat="frajola" data-pitch=".85" aria-label="Gatinho frajola: miar"></button>
+    <button class="pet" data-cat="siames" data-pitch="1.25" aria-label="Gatinho siamês: miar"></button>
+    <div class="track"><div class="worm crawl" data-n="7" style="--d:150px"></div></div>
+  </div>
+</section>
 
 <section class="group" aria-label="Estude e ensine">
   <div class="label">Estude e ensine</div>
@@ -317,8 +322,7 @@ footer a:hover{color:var(--fg)}
   <div class="langs" aria-label="Idiomas disponíveis"><span>EN</span><span>ES</span><span>FR</span><span>IT</span><span>DE</span><span>JA</span><span>KO</span></div>
 </section>
 
-<div class="worm gold" data-n="7" data-c="#f5c542" style="margin-top:26px;--d:200px"></div>
-<section class="group" aria-label="Contato" style="margin-top:14px">
+<section class="group" aria-label="Contato">
   <div class="label">Contato</div>
   <div class="list">
     <a class="lk" data-card href="mailto:contato@playoflanguage.com.br">
@@ -335,7 +339,6 @@ footer a:hover{color:var(--fg)}
 </section>
 
 <footer>
-  <div class="cat foot-cat" data-cat="frajola" data-sleep="1"></div>
   <span>© 2026 Play of Language</span>
   <a href="https://www.playoflanguage.com.br/privacidade">Privacidade</a>
 </footer>
@@ -373,6 +376,21 @@ footer a:hover{color:var(--fg)}
     o+='<path d="M47 49 h6 l-3 3.5Z" fill="#ff7aa8"/><path d="M50 52.5 Q47 56 44 54.5 M50 52.5 Q53 56 56 54.5" stroke="#333" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M38 50 L24 47 M38 53 L24 54 M62 50 L76 47 M62 53 L76 54" stroke="'+ink+'" stroke-width=".9" opacity=".6"/></svg>';
     return o; }
   document.querySelectorAll('[data-cat]').forEach(function(el){ el.innerHTML=catSvg(el.dataset.cat, !!el.dataset.sleep); });
+  var ac, MEOWS=['Miau!','Meow!','Miaou !','Miao!','Miau!','ニャー！','야옹!'];
+  function meow(k){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume();
+    var t=ac.currentTime, o=ac.createOscillator(), f=ac.createBiquadFilter(), g=ac.createGain(), b=520*k;
+    o.type='sawtooth';
+    o.frequency.setValueAtTime(b*.85,t); o.frequency.linearRampToValueAtTime(b*1.5,t+.13); o.frequency.linearRampToValueAtTime(b*1.3,t+.38); o.frequency.linearRampToValueAtTime(b*.75,t+.62);
+    f.type='bandpass'; f.Q.value=2.5; f.frequency.setValueAtTime(800,t); f.frequency.linearRampToValueAtTime(2300,t+.16); f.frequency.linearRampToValueAtTime(1000,t+.62);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.4,t+.05); g.gain.setValueAtTime(.32,t+.42); g.gain.exponentialRampToValueAtTime(.0001,t+.66);
+    o.connect(f); f.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.7); }catch(e){} }
+  document.querySelectorAll('.pet').forEach(function(el){ el.addEventListener('click',function(){
+    meow(+el.dataset.pitch||1);
+    el.classList.remove('spin'); void el.offsetWidth; el.classList.add('spin');
+    var old=el.querySelector('.meow'); if(old) old.remove();
+    var m=document.createElement('span'); m.className='meow'; m.textContent=MEOWS[Math.floor(Math.random()*MEOWS.length)];
+    el.appendChild(m); setTimeout(function(){ m.remove(); },1300);
+  }); });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var ring=document.getElementById('ring'), L=['EN','ES','FR','IT','DE','JA','KO'], C=['p','','l','','p','','l'];
   L.forEach(function(t,i){ var d=document.createElement('div'); d.className='chip '+C[i]; d.textContent=t;
