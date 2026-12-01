@@ -66,26 +66,29 @@ main{width:min(460px,100% - 40px);margin:0 auto;padding:56px 0 calc(40px + env(s
 
 .group{margin-top:34px}
 .label{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mu2);margin:0 4px 10px}
-.list{display:flex;flex-direction:column;gap:10px}
-.lk{display:flex;align-items:center;gap:14px;padding:14px 16px 14px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform-origin:50% 100%;will-change:transform,opacity;
+.list{display:flex;flex-direction:column;gap:14px}
+.lk{display:flex;align-items:center;gap:14px;padding:14px 16px 14px 14px;border-radius:18px;background:#1d1a2b;border:1.5px solid #322d48;transform-origin:50% 100%;will-change:transform,opacity;
   transition:background .25s,border-color .25s}
-.lk:hover{background:var(--card-h);border-color:var(--line-h)}
-.ic{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--fg)}
+.lk:hover{border-color:var(--pink)}
+.ic{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:#262238;color:var(--lime)}
 .ic svg{width:19px;height:19px}
 .tx{flex:1;min-width:0}
 .tx b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
 .tx small{display:block;font-size:13px;color:var(--mu);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.go{flex:none;width:18px;height:18px;color:var(--mu2);transition:transform .25s,color .25s}
+.go{flex:none;width:18px;height:18px;color:var(--mu);transition:transform .25s,color .25s}
 .lk:hover .go{transform:translateX(3px);color:var(--fg)}
 .tagx{flex:none;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px;color:var(--lime);background:rgba(182,255,26,.08);border:1px solid rgba(182,255,26,.22)}
 
-.hero{position:relative;overflow:hidden;padding:18px;border-radius:20px;background:linear-gradient(135deg,#ff2e93 0%,#d1126c 100%);border:1px solid rgba(255,255,255,.18);color:#fff;
-  box-shadow:0 20px 50px -20px rgba(255,46,147,.6),inset 0 1px 0 rgba(255,255,255,.25)}
-.hero:hover{background:linear-gradient(135deg,#ff47a1 0%,#dc1975 100%);border-color:rgba(255,255,255,.3)}
-.hero::after{content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent);pointer-events:none}
-.hero .ic{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.28);color:#fff}
-.hero .tx small{color:rgba(255,255,255,.82)}
+.hero{position:relative;overflow:hidden;padding:18px;border-radius:20px;background:var(--pink);border:1.5px solid var(--pink);color:#fff;box-shadow:0 7px 0 #a3005a}
+.hero:hover{border-color:#ff7ab8}
+.hero::after{display:none;content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent);pointer-events:none}
+.hero .ic{background:#fff;color:var(--pink)}
+.hero .tx small{color:#ffe0ef}
+.lime{background:var(--lime);border-color:var(--lime);color:#16101a;box-shadow:0 7px 0 #6f9e00}
+.lime:hover{border-color:#d4ff5c}
+.lime .ic{background:#16101a;color:var(--lime)}
+.lime .tx small{color:#33420f}
+.lime .tagx{color:var(--lime);background:#16101a;border-color:#16101a}
 .hero .go{color:#fff}
 
 .langs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px;perspective:500px}
@@ -159,7 +162,7 @@ footer a:hover{color:var(--fg)}
       <span class="tx"><b>Criar conta grátis</b><small>Comece a jogar em 1 minuto</small></span>
       <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
-    <a class="lk" data-card href="https://www.playoflanguage.com.br/teste-de-nivel">
+    <a class="lk lime" data-card href="https://www.playoflanguage.com.br/teste-de-nivel">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
       <span class="tx"><b>Teste de nível</b><small>18 perguntas · A1 a C2</small></span>
       <span class="tagx">Sem cadastro</span>
