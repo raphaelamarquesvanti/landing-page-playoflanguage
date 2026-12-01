@@ -24,7 +24,7 @@ a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
 .bg::before{content:"";position:absolute;left:50%;top:-260px;width:760px;height:560px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,46,147,.22),transparent);filter:blur(10px)}
 .bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 45% at 50% 0%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 45% at 50% 0%,#000 20%,transparent 75%);opacity:.55}
-.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.11;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 main{width:min(460px,100% - 40px);margin:0 auto;padding:56px 0 calc(40px + env(safe-area-inset-bottom))}
 
@@ -120,6 +120,73 @@ main{width:min(460px,100% - 40px);margin:0 auto;padding:56px 0 calc(40px + env(s
 .bk .an{margin-top:auto;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
 .bk .ex{margin-top:6px;font-size:12px;line-height:1.35;opacity:.78;font-weight:500}
 
+/* ===== textura ===== */
+.dots{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.3px);background-size:16px 16px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 35%,#000 75%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 35%,#000 75%,transparent)}
+.lk{position:relative;overflow:hidden}
+.lk::before,.sd::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.16;mix-blend-mode:overlay}
+.lk:not(.hero):not(.lime)::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,transparent 2px 9px)}
+.lk>*{position:relative;z-index:1}
+.head{position:relative}
+
+/* ===== balões de fala ===== */
+.bb{position:absolute;z-index:3;padding:7px 11px 8px;border-radius:14px;font-size:13.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;background:#fff;color:#16101a;
+  box-shadow:0 4px 0 rgba(0,0,0,.35);animation:bob 5s ease-in-out infinite;--r:-4deg}
+.bb small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.1em;opacity:.55;margin-bottom:1px}
+.bb::after{content:"";position:absolute;bottom:-5px;left:16px;width:11px;height:11px;background:inherit;transform:rotate(45deg);border-radius:2px}
+.bb.rt::after{left:auto;right:16px}
+.bb.p{background:var(--pink);color:#fff} .bb.l{background:var(--lime)} .bb.d{background:#262238;color:#fff;box-shadow:0 4px 0 #0005,inset 0 0 0 1.5px #3a3452}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-7px) rotate(calc(var(--r) * -.4))}}
+
+/* ===== selo girando ===== */
+.seal{position:absolute;z-index:3;width:82px;height:82px;border-radius:50%;background:var(--lime);color:#16101a;display:grid;place-items:center;box-shadow:0 4px 0 #6f9e00}
+.seal svg{position:absolute;inset:0;animation:rot 14s linear infinite}
+.seal b{font-size:20px;line-height:1}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* ===== estrelinhas ===== */
+.spk{position:absolute;z-index:2;width:14px;height:14px;animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+.squig{display:block;margin:4px auto 0;width:150px;height:12px}
+
+/* ===== minhoca ===== */
+.worm{position:relative;height:40px;display:flex;align-items:center;animation:hue 6s linear infinite}
+.worm i{width:17px;height:17px;margin-right:-1px;border-radius:6px;flex:none;animation:wig 1.1s ease-in-out infinite;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.worm i.hd{width:21px;height:21px;border-radius:9px;position:relative}
+.worm i.hd::before,.worm i.hd::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;top:4px;box-shadow:inset 1.5px 1.5px 0 #16101a}
+.worm i.hd::before{right:3px} .worm i.hd::after{right:3px;top:11px}
+.worm .food{width:13px;height:13px;border-radius:4px;background:#7ed957;margin-left:14px;box-shadow:0 0 12px #7ed957;animation:tw 1.6s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:translateY(-5px)}50%{transform:translateY(5px)}}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+.worm.crawl{animation:hue 6s linear infinite,crawl 9s ease-in-out infinite alternate}
+@keyframes crawl{from{transform:translateX(0)}to{transform:translateX(var(--d,90px))}}
+.worm.gold{animation:crawl 9s ease-in-out infinite alternate}
+
+/* ===== gatinhos ===== */
+.cat{position:absolute;pointer-events:none}
+.peek{top:-40px;right:26px;z-index:0;width:70px;animation:peek 6s ease-in-out infinite}
+@keyframes peek{0%,60%,100%{transform:translateY(0)}70%,90%{transform:translateY(12px)}}
+.list{position:relative;z-index:1}
+.group{position:relative}
+
+/* ===== faixas ===== */
+.bands{position:relative;height:118px;margin:34px calc(50% - 50vw) 0;overflow:hidden}
+.band{position:absolute;left:-5%;width:110%;padding:9px 0;white-space:nowrap;font-weight:800;font-size:15px;letter-spacing:-.01em;display:flex}
+.band span{flex:none;padding-right:0;animation:mq 26s linear infinite}
+.band.a{top:14px;background:var(--pink);color:#fff;transform:rotate(-4deg);box-shadow:0 5px 0 #a3005a}
+.band.b{top:66px;background:var(--lime);color:#16101a;transform:rotate(3deg);box-shadow:0 5px 0 #6f9e00}
+.band.b span{animation-direction:reverse;animation-duration:30s}
+.band em{font-style:normal;opacity:.55;padding:0 12px}
+@keyframes mq{to{transform:translateX(-100%)}}
+
+/* ===== laterais (telas grandes) ===== */
+.sides{display:none}
+@media (min-width:1000px){
+  .sides{display:block;position:fixed;inset:0;pointer-events:none;z-index:0}
+  .sides>*{position:absolute}
+}
+.foot-cat{position:absolute;right:42%;top:-49px;width:66px}
+footer{position:relative}
+
 footer{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mu2)}
 footer a{color:var(--mu);font-weight:500}
 footer a:hover{color:var(--fg)}
@@ -129,6 +196,7 @@ footer a:hover{color:var(--fg)}
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
+<div class="dots" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="floats" aria-hidden="true">
   <div class="fl" data-k=".35" data-r="40" style="left:-14px;top:30%"><div class="mc p" style="--s:44px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -138,6 +206,18 @@ footer a:hover{color:var(--fg)}
   <div class="fl" data-k=".8" data-r="50" style="right:4%;top:110%"><div class="mc p" style="--s:26px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 </div>
 
+<div class="sides" aria-hidden="true">
+  <div class="bb p" style="left:calc(50% - 470px);top:16%;--r:-6deg">Bonjour !<small>FR</small></div>
+  <div class="bb l rt" style="right:calc(50% - 450px);top:12%;--r:5deg;animation-delay:-2s">Ciao!<small>IT</small></div>
+  <div class="cat" data-cat="siames" style="left:calc(50% - 450px);top:30%;width:120px"></div>
+  <div class="bb d" style="right:calc(50% - 480px);top:34%;--r:-4deg;animation-delay:-1s">안녕하세요!<small>KO</small></div>
+  <div class="worm crawl" data-n="11" style="right:calc(50% - 520px);top:50%;--d:-60px"></div>
+  <div class="bb" style="left:calc(50% - 500px);top:56%;--r:4deg;animation-delay:-3.4s">Thank you!<small>EN</small></div>
+  <div class="cat" data-cat="rajado" style="right:calc(50% - 430px);top:64%;width:110px"></div>
+  <div class="bb l" style="left:calc(50% - 440px);top:74%;--r:-5deg;animation-delay:-.6s">Hallo!<small>DE</small></div>
+  <div class="worm gold" data-n="8" data-c="#f5c542" style="left:calc(50% - 520px);top:86%;--d:70px"></div>
+  <div class="bb p rt" style="right:calc(50% - 490px);top:84%;--r:6deg;animation-delay:-2.6s">¡Gracias!<small>ES</small></div>
+</div>
 <main>
 <header class="head">
   <div class="stage" role="img" aria-label="Cubo 3D com os idiomas do Play of Language">
@@ -149,13 +229,23 @@ footer a:hover{color:var(--fg)}
       <div class="ring" id="ring"></div>
     </div>
   </div>
+  <div class="bb" style="left:0;top:6px">Hello!<small style="order:-1">EN</small></div>
+  <div class="seal" style="right:-2px;top:2px;--r:0deg"><svg viewBox="0 0 100 100"><defs><path id="cp" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs><text font-size="10.5" font-weight="800" letter-spacing="2.2" fill="#16101a"><textPath href="#cp">100% GRÁTIS • PARA ESTUDANTES •</textPath></text></svg><b>★</b></div>
+  <div class="bb p" style="left:-4px;top:150px;--r:5deg;animation-delay:-1.5s">¡Hola!</div>
+  <div class="bb d rt" style="right:-4px;top:156px;--r:-6deg;animation-delay:-3s">こんにちは</div>
+  <span style="position:absolute;left:64px;top:96px"><svg class="spk" viewBox="0 0 24 24" fill="#b6ff1a"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z"/></svg></span>
+  <span style="position:absolute;right:58px;top:110px"><svg class="spk" viewBox="0 0 24 24" fill="#ff2e93"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z"/></svg></span>
+  <span style="position:absolute;left:40%;top:-6px"><svg class="spk" viewBox="0 0 24 24" fill="#fff"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z"/></svg></span>
   <h1 class="name">Play of Language</h1>
+  <svg class="squig" viewBox="0 0 150 12" fill="none"><path d="M2 8c10-8 18 6 28-1s18 6 28-1 18 6 28-1 18 6 28-1 18 6 28-1" stroke="#ff2e93" stroke-width="3" stroke-linecap="round"/></svg>
   <div class="sub">playoflanguage.com.br</div>
   <p class="bio">Aprenda idiomas jogando. Gratuito para estudantes, com área própria para professores.</p>
+  <div class="worm crawl" data-n="9" style="margin-top:18px;--d:120px;align-self:flex-start"></div>
   <div class="meta"><span><i></i>100% gratuito</span><span>7 idiomas</span><span>Celular e computador</span></div>
 </header>
 
-<section class="group" aria-label="Comece">
+<section class="group" aria-label="Comece" style="margin-top:56px">
+  <div class="cat peek" data-cat="laranja"></div>
   <div class="list">
     <a class="lk hero" data-card href="https://www.playoflanguage.com.br/cadastro">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
@@ -205,6 +295,11 @@ footer a:hover{color:var(--fg)}
   </div>
 </section>
 
+<div class="bands" aria-hidden="true">
+  <div class="band a"><span>Hello <em>✦</em> Hola <em>✦</em> Bonjour <em>✦</em> Ciao <em>✦</em> Hallo <em>✦</em> こんにちは <em>✦</em> 안녕하세요 <em>✦</em> Olá <em>✦</em>&nbsp;</span><span>Hello <em>✦</em> Hola <em>✦</em> Bonjour <em>✦</em> Ciao <em>✦</em> Hallo <em>✦</em> こんにちは <em>✦</em> 안녕하세요 <em>✦</em> Olá <em>✦</em>&nbsp;</span></div>
+  <div class="band b"><span>jogue <em>●</em> aprenda <em>●</em> revise <em>●</em> suba de nível <em>●</em> cuide do seu gato <em>●</em> desafie os amigos <em>●</em>&nbsp;</span><span>jogue <em>●</em> aprenda <em>●</em> revise <em>●</em> suba de nível <em>●</em> cuide do seu gato <em>●</em> desafie os amigos <em>●</em>&nbsp;</span></div>
+</div>
+
 <section class="group" aria-label="Estude e ensine">
   <div class="label">Estude e ensine</div>
   <div class="list">
@@ -222,7 +317,8 @@ footer a:hover{color:var(--fg)}
   <div class="langs" aria-label="Idiomas disponíveis"><span>EN</span><span>ES</span><span>FR</span><span>IT</span><span>DE</span><span>JA</span><span>KO</span></div>
 </section>
 
-<section class="group" aria-label="Contato">
+<div class="worm gold" data-n="7" data-c="#f5c542" style="margin-top:26px;--d:200px"></div>
+<section class="group" aria-label="Contato" style="margin-top:14px">
   <div class="label">Contato</div>
   <div class="list">
     <a class="lk" data-card href="mailto:contato@playoflanguage.com.br">
@@ -239,6 +335,7 @@ footer a:hover{color:var(--fg)}
 </section>
 
 <footer>
+  <div class="cat foot-cat" data-cat="frajola" data-sleep="1"></div>
   <span>© 2026 Play of Language</span>
   <a href="https://www.playoflanguage.com.br/privacidade">Privacidade</a>
 </footer>
@@ -247,6 +344,35 @@ footer a:hover{color:var(--fg)}
 <script>
 (function(){
   document.querySelectorAll('.fi').forEach(function(b){ b.addEventListener('click',function(){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')==='true'?'false':'true'); }); });
+  document.querySelectorAll('.worm').forEach(function(w){
+    var n=+w.dataset.n||8, c=w.dataset.c, h='';
+    for(var i=n-1;i>=0;i--){ var col=c||('hsl('+(i*28%360)+' 85% 60%)');
+      h+='<i'+(i===0?' class="hd"':'')+' style="background:'+col+';animation-delay:'+(-i*0.13).toFixed(2)+'s"></i>'; }
+    w.innerHTML=h+'<span class="food"></span>';
+  });
+  var LOOKS={laranja:['#f39a3d','#c96a1b','rajado','#7cc242'],frajola:['#26222e','#fbf7f0','frajola','#f5c542'],siames:['#f3e6cf','#5a4035','siames','#4aa3ff'],rajado:['#9a948c','#5d5750','rajado','#7cc242']};
+  function catSvg(k,sleep){ var L=LOOKS[k], b=L[0], s2=L[1], p=L[2], e=L[3];
+    var head='M28 40 Q28 18 50 18 Q72 18 72 40 Q72 62 50 62 Q28 62 28 40Z', body='M26 74 Q26 52 50 52 Q74 52 74 74 Q74 94 50 94 Q26 94 26 74Z';
+    var id='c'+Math.random().toString(36).slice(2,7), ear=(p==='siames'?s2:b), paw=(p==='frajola'?s2:p==='siames'?s2:b);
+    var o='<svg viewBox="0 0 100 100" width="100%" role="img" aria-label="Gatinho da Housecat"><defs><clipPath id="h'+id+'"><path d="'+head+'"/></clipPath><clipPath id="b'+id+'"><path d="'+body+'"/></clipPath></defs>';
+    o+='<ellipse cx="50" cy="95" rx="28" ry="4" fill="rgba(0,0,0,.3)"/>';
+    o+='<path d="'+(sleep?'M70 86 Q92 88 86 72 Q82 64 74 70':'M70 84 Q94 82 88 60 Q86 50 80 54')+'" stroke="'+(p==='siames'?s2:b)+'" stroke-width="8" fill="none" stroke-linecap="round"/>';
+    o+='<path d="'+body+'" fill="'+b+'"/><g clip-path="url(#b'+id+')">';
+    if(p==='frajola') o+='<ellipse cx="50" cy="82" rx="14" ry="20" fill="'+s2+'"/>';
+    if(p==='rajado') [60,68,76].forEach(function(y){ o+='<path d="M27 '+y+' q6 3 10 0 M73 '+y+' q-6 3 -10 0" stroke="'+s2+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>'; });
+    o+='</g><ellipse cx="41" cy="92" rx="7" ry="4.5" fill="'+paw+'"/><ellipse cx="59" cy="92" rx="7" ry="4.5" fill="'+paw+'"/>';
+    o+='<path d="M30 32 L29 8 L46 22Z" fill="'+ear+'"/><path d="M70 32 L71 8 L54 22Z" fill="'+ear+'"/><path d="M32 28 L32 14 L41 22Z" fill="#f4a6b8" opacity=".7"/><path d="M68 28 L68 14 L59 22Z" fill="#f4a6b8" opacity=".7"/>';
+    o+='<path d="'+head+'" fill="'+b+'"/><g clip-path="url(#h'+id+')">';
+    if(p==='siames') o+='<ellipse cx="50" cy="48" rx="13" ry="12" fill="'+s2+'" opacity=".9"/>';
+    if(p==='frajola') o+='<path d="M36 62 Q36 40 50 38 Q64 40 64 62Z" fill="'+s2+'"/>';
+    if(p==='rajado') o+='<path d="M44 20 l2 9 M50 18 v10 M56 20 l-2 9" stroke="'+s2+'" stroke-width="2.6" stroke-linecap="round"/><path d="M28 42 h8 M28 48 h7 M72 42 h-8 M72 48 h-7" stroke="'+s2+'" stroke-width="2.2" stroke-linecap="round"/>';
+    o+='</g>';
+    if(sleep) o+='<path d="M36 41 q5 4 10 0" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M54 41 q5 4 10 0" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/><text x="74" y="16" font-size="13" font-weight="800" fill="#b6ff1a">z</text><text x="84" y="6" font-size="9" font-weight="800" fill="#b6ff1a">z</text>';
+    else [41,59].forEach(function(x){ o+='<ellipse cx="'+x+'" cy="40" rx="5" ry="6" fill="'+e+'"/><ellipse cx="'+x+'" cy="41" rx="1.8" ry="4.4" fill="#111"/><circle cx="'+(x-1.6)+'" cy="37.6" r="1.3" fill="#fff"/>'; });
+    var ink=(p==='frajola'||b==='#26222e')?'#f4efe6':'#3a2a22';
+    o+='<path d="M47 49 h6 l-3 3.5Z" fill="#ff7aa8"/><path d="M50 52.5 Q47 56 44 54.5 M50 52.5 Q53 56 56 54.5" stroke="#333" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M38 50 L24 47 M38 53 L24 54 M62 50 L76 47 M62 53 L76 54" stroke="'+ink+'" stroke-width=".9" opacity=".6"/></svg>';
+    return o; }
+  document.querySelectorAll('[data-cat]').forEach(function(el){ el.innerHTML=catSvg(el.dataset.cat, !!el.dataset.sleep); });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var ring=document.getElementById('ring'), L=['EN','ES','FR','IT','DE','JA','KO'], C=['p','','l','','p','','l'];
   L.forEach(function(t,i){ var d=document.createElement('div'); d.className='chip '+C[i]; d.textContent=t;
